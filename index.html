@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triply 트리플리 | 내 여행 성향별 국내 여행지 추천</title>
+  
+  <!-- SEO 메타 태그 -->
+  <meta name="description" content="간단한 이지선다 테스트를 통해 당신의 여행 MBTI 성향을 분석하고, 당일치기부터 2박 3일까지 딱 맞는 국내 여행지 및 코스를 추천해 드립니다.">
+  <meta name="keywords" content="국내여행, 여행지추천, 여행성향테스트, MBTI, 국내여행코스, 1박2일, 2박3일">
+  <meta property="og:title" content="Triply 트리플리 | 내 여행 성향 테스트">
+  <meta property="og:description" content="나도 몰랐던 내 여행 취향! 5가지 질문으로 알아보는 맞춤형 국내 여행지와 상세 일정 코스 추천">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/landing_hero.png">
+  
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 웹 전체 컨테이너 -->
+  <div id="app">
+    
+    <!-- Floating Pill Navigation Bar -->
+    <nav class="floating-nav">
+      <div class="logo-container">
+        <div class="brand-logo">
+          <i class="fa-solid fa-compass"></i>
+        </div>
+        <span class="brand-name">Triply</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" onclick="location.reload(); return false;">홈</a>
+        <a href="#" class="nav-link" id="nav-btn-start">성향 테스트</a>
+      </div>
+      <div class="nav-actions">
+        <button class="menu-toggle-btn" aria-label="메뉴 토글">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <button class="btn-cta" id="nav-btn-cta">
+          시작하기 <span class="cta-dot"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="app-content">
+
+      <!-- 1. 랜딩 페이지 화면 -->
+      <section id="screen-landing" class="screen active">
+        <div class="hero-container">
+          <div class="hero-image-wrapper">
+            <img src="images/landing_hero.png" alt="대한민국 여행지 일러스트" class="hero-image" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22url(%23g)%22/><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%234facfe%22/><stop offset=%22100%25%22 stop-color=%22%2300f2fe%22/></linearGradient></defs><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2224%22 fill=%22white%22>떠나자! 국내 여행 성향 테스트</text></svg>'">
+          </div>
+          <div class="hero-info">
+            <span class="sub-title">✈️ 내 취향에 딱 맞는 국내 여행지 찾기</span>
+            <h1 class="main-title">나를 닮은<br>국내 여행지는<br><span>어디일까?</span></h1>
+            <p class="description">
+              수많은 여행 정보 속에서 결정 장애를 겪고 계신가요?<br>
+              5가지의 이지선다 질문을 통해 나의 완벽한 여행 성향을 분석하고,<br>
+              기간별로 조율된 맞춤 여행 일정표를 확인해 보세요!
+            </p>
+            <button id="btn-start" class="btn btn-primary btn-lg">
+              여행 성향 테스트 시작하기 <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 설문 질문 화면 -->
+      <section id="screen-quiz" class="screen">
+        <div class="quiz-container">
+          <!-- 프로그레스 바 -->
+          <div class="progress-container">
+            <div class="progress-bar-wrapper">
+              <div id="quiz-progress" class="progress-bar" style="width: 20%;"></div>
+            </div>
+            <div class="progress-stats">
+              <span id="quiz-question-number">질문 1 / 5</span>
+              <span id="quiz-progress-percent">20%</span>
+            </div>
+          </div>
+
+          <!-- 질문 본문 카드 -->
+          <div class="question-card">
+            <span id="quiz-dimension-badge" class="quiz-badge">자연 vs 도시</span>
+            <h2 id="quiz-question-text" class="question-title">눈을 감았을 때 떠오르는 완벽한 뷰는?</h2>
+          </div>
+
+          <!-- 선택지 옵션 (이지선다) -->
+          <div class="options-wrapper">
+            <button class="option-btn" data-index="0">
+              <div class="option-content">
+                <span class="option-text" id="option-a-text">초록빛 싱그러운 숲과 파도치는 푸른 바다 🌿🌊</span>
+                <p class="option-desc" id="option-a-desc">맑은 공기를 마시며 대자연의 에너지를 느끼고 싶어요.</p>
+              </div>
+              <div class="option-select-indicator">A</div>
+            </button>
+
+            <button class="option-btn" data-index="1">
+              <div class="option-content">
+                <span class="option-text" id="option-b-text">화려하게 반짝이는 야경과 트렌디한 도심 거리 🏙️✨</span>
+                <p class="option-desc" id="option-b-desc">세련된 도심 속 핫플레이스와 문화 공간이 좋아요.</p>
+              </div>
+              <div class="option-select-indicator">B</div>
+            </button>
+          </div>
+
+          <button id="btn-back" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-chevron-left"></i> 이전 질문으로
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. 여행 기간 선택 화면 -->
+      <section id="screen-duration" class="screen">
+        <div class="duration-container">
+          <div class="header-section text-center">
+            <div class="icon-circle">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <h2>마지막 단계: 여행 기간 선택</h2>
+            <p>선택하신 여행 기간에 맞추어 맞춤 동선과 시간표를 만들어 드립니다.</p>
+          </div>
+
+          <!-- 기간 선택 카드 그리드 -->
+          <div class="duration-grid">
+            <div class="duration-card" data-duration="1">
+              <div class="card-glow"></div>
+              <div class="duration-icon"><i class="fa-solid fa-sun"></i></div>
+              <h3>당일치기</h3>
+              <p>하루 만에 핵심만 쏙쏙 알차게 돌아보는 당일치기 코스</p>
+              <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+            </div>
+
+            <div class="duration-card active" data-duration="2">
+              <div class="card-glow"></div>
+              <div class="duration-icon"><i class="fa-solid fa-moon"></i></div>
+              <h3>1박 2일</h3>
+              <p>부담 없이 주말을 활용하여 여유롭게 떠나는 가장 대중적인 코스</p>
+              <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+            </div>
+
+            <div class="duration-card" data-duration="3">
+              <div class="card-glow"></div>
+              <div class="duration-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+              <h3>2박 3일</h3>
+              <p>여행지의 구석구석 숨겨진 명소와 감성 스폿까지 정복하는 완벽 코스</p>
+              <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="btn-duration-back" class="btn btn-outline">이전으로</button>
+            <button id="btn-get-result" class="btn btn-primary">
+              성향 분석 및 추천 결과 보기 <i class="fa-solid fa-chart-pie"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 분석 중 로딩 화면 -->
+      <section id="screen-loading" class="screen">
+        <div class="loading-container">
+          <div class="loading-spinner">
+            <div class="spinner-outer"></div>
+            <div class="spinner-inner"></div>
+            <i class="fa-solid fa-plane plane-loader"></i>
+          </div>
+          <h2 class="loading-title">사용자님의 취향을 조율하는 중...</h2>
+          <div class="loading-tips">
+            <p id="loading-message-text" class="loading-msg">국내 30여 개 대표 여행지 정보를 스캔하고 있습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 결과 화면 -->
+      <section id="screen-result" class="screen">
+        <div class="result-container">
+          
+          <!-- 상단 하이라이트 요약 카드 -->
+          <div class="result-header-card">
+            <span id="result-user-mbti" class="mbti-type-badge">낭만 가득 감성 힐러</span>
+            <h2 class="result-title">당신에게 어울리는 여행지는<br><span id="result-primary-name">순천</span> 입니다!</h2>
+            <p id="result-primary-tagline" class="result-tagline">"정원과 습지를 품은 푸른 힐링의 성지 🌿"</p>
+          </div>
+
+          <!-- 메인 추천 영역 그리드 -->
+          <div class="result-body-grid">
+            
+            <!-- 왼쪽: 이미지 및 소개글 -->
+            <div class="result-left-panel">
+              <div class="result-image-wrapper">
+                <img id="result-primary-image" src="" alt="추천 여행지 이미지" class="result-image">
+                <div id="result-image-placeholder" class="result-image-placeholder">
+                  <span>아름다운 여행지 전경</span>
+                </div>
+                <div class="image-gradient-overlay"></div>
+                <div id="result-tags-container" class="image-tags">
+                  <span class="tag">#자연</span>
+                  <span class="tag">#휴식</span>
+                  <span class="tag">#감성</span>
+                </div>
+              </div>
+
+              <div class="result-box description-box">
+                <h3><i class="fa-solid fa-circle-info"></i> 어떤 여행지인가요?</h3>
+                <p id="result-primary-desc">설명이 렌더링되는 공간입니다.</p>
+              </div>
+
+              <div class="result-box food-box">
+                <h3><i class="fa-solid fa-utensils"></i> 꼭 맛봐야 할 시그니처 미식</h3>
+                <div class="food-badge-container" id="result-food-container">
+                  <span class="food-badge">꼬막정식</span>
+                  <span class="food-badge">짱뚱어탕</span>
+                </div>
+              </div>
+
+              <div class="result-box tip-box">
+                <h3><i class="fa-solid fa-lightbulb"></i> 여행 탐험가의 꿀팁!</h3>
+                <p id="result-primary-tips">꿀팁 설명</p>
+              </div>
+            </div>
+
+            <!-- 오른쪽: 타임라인 코스 추천 -->
+            <div class="result-right-panel">
+              <div class="result-box itinerary-box">
+                <div class="itinerary-header">
+                  <h3><i class="fa-solid fa-route"></i> 맞춤 여행 일정표 (<span id="result-duration-text">1박 2일</span>)</h3>
+                  <span class="itinerary-style-badge" id="result-planning-badge">계획형 맞춤</span>
+                </div>
+                <p class="itinerary-intro" id="result-planning-comment">성향에 따른 동선 설명글이 이곳에 출력됩니다.</p>
+                
+                <!-- 타임라인 시작 -->
+                <div class="timeline" id="result-timeline-container">
+                  <!-- JS에서 동적으로 일정 노드 추가 -->
+                </div>
+              </div>
+
+              <!-- 서브 추천 (대안 여행지) -->
+              <div class="result-box alternative-box">
+                <div class="alt-header">
+                  <h3><i class="fa-solid fa-map-pin"></i> 이런 여행지도 함께 추천해요!</h3>
+                </div>
+                <div class="alt-card">
+                  <div class="alt-info">
+                    <h4 id="result-secondary-name">담양</h4>
+                    <p id="result-secondary-tagline">울창한 대나무숲과 메타세쿼이아의 싱그러움 🎋</p>
+                  </div>
+                  <button id="btn-view-alternative" class="btn btn-sm btn-outline">
+                    이 여행지 자세히 보기 <i class="fa-solid fa-angle-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 하단 액션 영역 -->
+          <div class="result-actions">
+            <button id="btn-restart" class="btn btn-outline btn-lg">
+              <i class="fa-solid fa-rotate-left"></i> 테스트 다시 하기
+            </button>
+            <button id="btn-share" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-share-nodes"></i> 카카오톡 / 링크 공유하기
+            </button>
+          </div>
+
+          <!-- 공유 토스트 레이어 (숨김 상태) -->
+          <div id="share-toast" class="share-toast">
+            <i class="fa-solid fa-circle-check"></i> 결과 링크가 클립보드에 복사되었습니다!
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 푸터 영역 -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p class="footer-title">Triply</p>
+        <p class="footer-desc">나를 닮은 국내 여행지를 찾는 가장 빠른 방법</p>
+        <p class="footer-copy">© 2026 Triply Team. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JS 파일 로드 -->
+  <script src="js/questions.js"></script>
+  <script src="js/destinations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
